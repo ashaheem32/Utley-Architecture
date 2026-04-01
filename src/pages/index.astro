@@ -1,0 +1,366 @@
+---
+import '../styles/global.css';
+import Header from '../component/Header.tsx';
+import Footer from '../component/Footer.astro';
+import ServiceCard from '../component/ServiceCard.astro';
+
+import FeaturedProjectCard from '../component/FeaturedProjectCard.astro';
+import RequiredB12HeadScripts from '../component/RequiredB12HeadScripts.astro'
+import RequiredB12FooterScript from '../component/RequiredB12FooterScript.astro'
+
+
+const heroImage = 'https://cdn.b12.io/client_media/kK94n9ze/a04e55e1-2d9f-11f1-b2a2-0242ac110002-kvA41-k5W2MeZyvRGUMuc.jpg';
+const studioImage = 'https://cdn.b12.io/client_media/kK94n9ze/a048710e-2d9f-11f1-88e7-0242ac110002-VjAu6ldp375FYZUzxSNO0.jpg';
+
+const projects = [
+  {
+    image: 'https://cdn.b12.io/client_media/kK94n9ze/9ff069bd-2d9f-11f1-8670-0242ac110002-NMnk4hAWC47M5iKmun1cy.jpg',
+    title: 'Hillside Residence',
+    type: 'Custom Residential Home'
+  },
+  {
+    image: 'https://cdn.b12.io/client_media/kK94n9ze/9ff59502-2d9f-11f1-bb1d-0242ac110002-BJ6Gim-8Y7Qm6UoS8KFVW.jpg',
+    title: 'Park Avenue Offices',
+    type: 'Commercial & Workplace'
+  },
+  {
+    image: 'https://cdn.b12.io/client_media/kK94n9ze/a3039231-2d9f-11f1-942f-0242ac110002-OcuqdtlBTF3kKW05rMPYa.jpg',
+    title: 'Heritage Home Restoration',
+    type: 'Renovation & Addition'
+  },
+  {
+    image: 'https://cdn.b12.io/client_media/kK94n9ze/a059edc6-2d9f-11f1-babe-0242ac110002-gqhVsW-6ifc06VjA3FkNN.jpg',
+    title: 'Modern Family Extension',
+    type: 'Renovation & Addition'
+  },
+  {
+    image: 'https://cdn.b12.io/client_media/kK94n9ze/a026ed72-2d9f-11f1-90fb-0242ac110002-uDTqgP6ns2eeGKIwrfP1J.jpg',
+    title: 'Lakeside Estate',
+    type: 'Custom Residential Home'
+  },
+];
+
+const formId = '9a1097b0-f570-4e26-a594-51ae4a5e9df8';
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+    <title>Utley Architecture - Boutique Architecture Studio</title>
+    <meta name="description" content="Utley Architecture is a boutique architecture firm specializing in residential and commercial design." />
+    <RequiredB12HeadScripts />
+  </head>
+
+  <body class="bg-background text-foreground">
+    <Header client:load />
+
+    {/* Hero Section */}
+    <section id="hero" class="pt-20 md:pt-32 pb-12 md:pb-20 px-4 md:px-6 bg-background">
+      <div class="max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10 lg:gap-14 items-center">
+          {/* Left Column - Text */}
+          <div class="space-y-4 md:space-y-5 order-2 md:order-1">
+            <div>
+              <p class="text-xs md:text-sm uppercase tracking-widest text-muted-foreground mb-3 md:mb-4">Boutique Architecture Studio</p>
+              <h1 class="text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold text-foreground leading-tight mb-2">
+                Architecture that endures.
+              </h1>
+              <div class="h-1 w-16 bg-accent mt-4 md:mt-6"></div>
+            </div>
+
+            <p class="text-sm md:text-base lg:text-lg text-muted-foreground leading-relaxed">
+              We create spaces where form and function achieve perfect balance, designed to serve and inspire for generations.
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-3 md:gap-4 pt-3 md:pt-4">
+              <a
+                href="/#projects"
+                class="inline-flex items-center justify-center px-6 md:px-8 py-2.5 md:py-3 bg-foreground text-background font-medium rounded-lg hover:opacity-90 transition-opacity text-sm md:text-base"
+              >
+                View Featured Projects
+              </a>
+              <a
+                href="/#contact-form"
+                class="inline-flex items-center justify-center px-6 md:px-8 py-2.5 md:py-3 text-foreground font-medium border-b-2 border-foreground hover:opacity-70 transition-opacity text-sm md:text-base"
+              >
+                Start a Conversation
+              </a>
+            </div>
+          </div>
+
+          {/* Right Column - Image */}
+          <div class="hidden md:block order-2">
+            <img
+              src={heroImage}
+              alt="Modern residential architecture"
+              class="w-full h-auto rounded-lg"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {/* Services Section */}
+    <section id="services" class="py-12 md:py-16 lg:py-24 px-4 md:px-6 bg-background">
+      <div class="max-w-7xl mx-auto">
+        <div class="mb-8 md:mb-12">
+          <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-2">Services</h2>
+          <div class="h-1 w-16 bg-accent"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-7">
+          <ServiceCard
+            iconName="Home"
+            title="Custom Residential Homes"
+            description="Thoughtful, light-filled homes tailored to the way you live. Spaces that reflect your lifestyle and values."
+          />
+          <ServiceCard
+            iconName="Building2"
+            title="Commercial & Workplace"
+            description="Refined spaces that support your team. Designs reflecting your brand and enhancing productivity."
+          />
+          <ServiceCard
+            iconName="Hammer"
+            title="Renovations & Additions"
+            description="Sensitive updates respecting context. Thoughtful improvements that elevate every space."
+          />
+        </div>
+      </div>
+    </section>
+
+    {/* Featured Projects Section */}
+    <section id="projects" class="py-12 md:py-16 lg:py-24 px-4 md:px-6 bg-foreground text-background">
+      <div class="max-w-7xl mx-auto">
+        <div class="mb-8 md:mb-12">
+          <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold text-background mb-2">Featured Projects</h2>
+          <div class="h-1 w-16 bg-accent mt-2"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-7">
+          <FeaturedProjectCard
+            image="https://cdn.b12.io/client_media/kK94n9ze/3c1f5993-2da1-11f1-8fed-0242ac110002-ROZv3oUpJLeEHvTQICnxx.jpg"
+            title="Ridgeline Residence"
+            description="A hillside home that hovers above the landscape, maximizing panoramic views while respecting the natural topography. Clean geometric forms and extensive glazing create intimate connections between interior and exterior spaces."
+          />
+          <FeaturedProjectCard
+            image="https://cdn.b12.io/client_media/kK94n9ze/3c2564ae-2da1-11f1-ab38-0242ac110002-c7vYzSXsBiahlXmauQTZL.jpg"
+            title="Meridian Corporate Campus"
+            description="An urban workplace designed for collaboration and innovation, balancing openness with focused zones. Sustainable materials and thoughtful orientation create an environment where design serves both function and employee wellbeing."
+          />
+          <FeaturedProjectCard
+            image="https://cdn.b12.io/client_media/kK94n9ze/3c425f99-2da1-11f1-9ca3-0242ac110002-ZzhiF06F8lvrl4Hz38oZW.jpg"
+            title="Civic Arts Center"
+            description="A cultural institution designed to energize its community through generous public spaces and thoughtful programming flexibility. Sculptural forms invite exploration while a strong material palette reflects the cultural richness it houses."
+          />
+        </div>
+      </div>
+    </section>
+
+    {/* About Blurb Section */}
+    <section id="about" class="py-12 md:py-16 lg:py-20 px-4 md:px-6 bg-background">
+      <div class="max-w-4xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10 lg:gap-14 items-center">
+          {/* Left Column - Philosophy */}
+          <div>
+            <div class="space-y-3 md:space-y-4">
+              <p class="text-sm md:text-base lg:text-lg text-foreground leading-relaxed">
+                We believe architecture is not about buildings—it's about creating the environments where life and work flourish.
+              </p>
+              <p class="text-base md:text-lg text-foreground leading-relaxed">
+                Every project is an opportunity to listen deeply and respond with clarity, craft, and purpose.
+              </p>
+              <p class="text-base md:text-lg text-foreground leading-relaxed">
+                We design for longevity, not trends—spaces that improve with time and serve the people who inhabit them.
+              </p>
+            </div>
+          </div>
+
+          {/* Right Column - Team Image */}
+          <div class="flex items-center justify-center md:justify-end">
+            <img
+              src="https://cdn.b12.io/client_media/kK94n9ze/79ec3104-2da1-11f1-afd3-0242ac110002-m8NJWY0ZfgR5KwugoRE33.jpg"
+              alt="Utley Architecture team"
+              class="w-64 h-64 object-cover rounded-lg"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {/* Studio & Philosophy Section */}
+    <section id="studio" class="py-12 md:py-16 lg:py-24 px-4 md:px-6 bg-background">
+      <div class="max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10 lg:gap-14 items-center">
+          {/* Left Column - Text */}
+          <div>
+            <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4 md:mb-5">Studio & Philosophy</h2>
+
+            <div class="space-y-4 md:space-y-5 text-sm md:text-base lg:text-lg text-muted-foreground leading-relaxed">
+              <p>
+                At Utley Architecture, we believe that thoughtful design creates spaces where life unfolds naturally. Our approach is rooted in listening—to our clients, to the landscape, to the context of each project.
+              </p>
+
+              <p>
+                We are a boutique studio, which means we maintain deep engagement with every project. We value quality over quantity, allowing us to bring a premium, considered approach to residential and commercial design.
+              </p>
+
+              <p>
+                Our work is defined by clarity, refinement, and a calm confidence in our design decisions. We create spaces that feel timeless, not trendy—architecture that serves the people who inhabit it.
+              </p>
+            </div>
+          </div>
+
+          {/* Right Column - Image */}
+          <div class="hidden md:block">
+            <img
+              src={studioImage}
+              alt="Utley Architecture studio"
+              class="w-full h-[500px] object-cover rounded-lg"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {/* Contact CTA Section */}
+    <section id="contact-cta" class="py-12 md:py-16 lg:py-24 px-4 md:px-6 bg-foreground text-background">
+      <div class="max-w-2xl mx-auto text-center">
+        <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold mb-4 md:mb-5">Start a project</h2>
+        <p class="text-sm md:text-base lg:text-lg text-background/90 mb-6 md:mb-8 leading-relaxed">
+          Share your residential or commercial vision and we'll help you shape it into a considered space.
+        </p>
+        <a
+          href="#contact-form"
+          class="inline-flex items-center justify-center px-6 md:px-8 py-2.5 md:py-3 lg:py-4 bg-background text-foreground font-medium rounded-lg hover:opacity-90 transition-opacity text-sm md:text-base"
+        >
+          Contact Utley Architecture
+        </a>
+      </div>
+    </section>
+
+    {/* Contact Form Section */}
+    <section id="contact-form" class="py-12 md:py-16 lg:py-24 px-4 md:px-6 bg-background">
+      <div class="max-w-2xl mx-auto">
+        <h2 class="text-2xl md:text-3xl lg:text-4xl font-bold text-foreground mb-8 md:mb-10 text-center">Get in Touch</h2>
+
+        <form data-form-id={formId} class="space-y-6">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <label for="full_name" class="block text-sm font-medium text-foreground mb-2">
+                Full Name <span class="text-red-500">*</span>
+              </label>
+              <input
+                type="text"
+                id="full_name"
+                name="full_name"
+                required
+                class="w-full px-4 py-3 bg-white border border-border rounded-lg text-base text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-accent/50"
+                placeholder="Your name"
+              />
+            </div>
+
+            <div>
+              <label for="email_address" class="block text-sm font-medium text-foreground mb-2">
+                Email Address <span class="text-red-500">*</span>
+              </label>
+              <input
+                type="email"
+                id="email_address"
+                name="email_address"
+                required
+                class="w-full px-4 py-3 bg-white border border-border rounded-lg text-base text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-accent/50"
+                placeholder="your@email.com"
+              />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <label for="phone_number" class="block text-sm font-medium text-foreground mb-2">
+                Phone Number
+              </label>
+              <input
+                type="tel"
+                id="phone_number"
+                name="phone_number"
+                class="w-full px-4 py-3 bg-white border border-border rounded-lg text-base text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-accent/50"
+                placeholder="+91 000 000 0000"
+              />
+            </div>
+
+            <div>
+              <label for="project_type" class="block text-sm font-medium text-foreground mb-2">
+                Project Type <span class="text-red-500">*</span>
+              </label>
+              <select
+                id="project_type"
+                name="project_type"
+                required
+                class="w-full px-4 py-3 bg-white border border-border rounded-lg text-base text-foreground focus:outline-none focus:ring-2 focus:ring-accent/50"
+              >
+                <option value="">Select a project type</option>
+                <option value="Custom Residential Home">Custom Residential Home</option>
+                <option value="Commercial & Workplace">Commercial & Workplace</option>
+                <option value="Renovation & Addition">Renovation & Addition</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="project_vision" class="block text-sm font-medium text-foreground mb-2">
+              Tell us about your vision <span class="text-red-500">*</span>
+            </label>
+            <textarea
+              id="project_vision"
+              name="project_vision"
+              required
+              rows={5}
+              class="w-full px-4 py-3 bg-white border border-border rounded-lg text-base text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-accent/50 resize-none"
+              placeholder="Describe your project, inspiration, and goals..."
+            ></textarea>
+          </div>
+
+          <button
+            type="submit"
+            class="w-full px-6 py-3 bg-foreground text-background font-medium rounded-lg hover:opacity-90 transition-opacity text-base md:text-base min-h-12"
+          >
+            Send Inquiry
+          </button>
+        </form>
+
+        {/* Success and Error Messages */}
+        <div id={`b12-form-done-${formId}`} class="hidden mt-6 p-4 bg-green-50 border border-green-200 rounded-lg text-green-800">
+          Thank you for reaching out! We'll be in touch soon to discuss your project.
+        </div>
+        <div id={`b12-form-error-${formId}`} class="hidden mt-6 p-4 bg-red-50 border border-red-200 rounded-lg text-red-800">
+          There was an error submitting your form. Please try again.
+        </div>
+      </div>
+    </section>
+
+    {/* Closing CTA Section */}
+    <section id="closing-cta" class="py-12 md:py-16 lg:py-24 px-4 md:px-6 bg-foreground text-background">
+      <div class="max-w-3xl mx-auto text-center">
+        <h2 class="text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold text-background mb-4 md:mb-6">
+          Ready to build something lasting?
+        </h2>
+        <p class="text-sm md:text-base lg:text-lg text-background/90 mb-6 md:mb-8 leading-relaxed">
+          Let's start a conversation about your vision. Whether you're planning a new home, an innovative workspace, or a community landmark, we'd like to listen and help shape your ideas into thoughtful, enduring architecture.
+        </p>
+        <a
+          href="#contact-form"
+          class="inline-flex items-center justify-center px-6 md:px-8 py-2.5 md:py-3 lg:py-4 bg-background text-foreground font-medium rounded-lg hover:opacity-90 transition-opacity text-sm md:text-base"
+        >
+          Start a Conversation
+        </a>
+      </div>
+    </section>
+
+    <Footer />
+    <RequiredB12FooterScript />
+  </body>
+</html>

@@ -1,0 +1,19 @@
+---
+import IconWrapper from './IconWrapper.tsx';
+
+interface Props {
+  title: string;
+  description: string;
+  iconName: string;
+}
+
+const { title, description, iconName } = Astro.props;
+---
+
+<div class="p-8 bg-background border border-border rounded-lg hover:bg-accent/5 transition-colors duration-300 flex flex-col h-full">
+  <div class="mb-6">
+    <IconWrapper client:load iconName={iconName} />
+  </div>
+  <h3 class="text-lg font-semibold text-foreground mb-4">{title}</h3>
+  <p class="text-sm text-muted-foreground leading-relaxed flex-grow">{description}</p>
+</div>

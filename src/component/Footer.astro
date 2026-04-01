@@ -1,0 +1,84 @@
+---
+import B12Link from './B12Link.astro';
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<footer class={`bg-foreground text-background py-16 ${className || ''}`}>
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+      {/* Firm Info */}
+      <div>
+        <h3 class="text-lg font-bold mb-4">Utley Architecture</h3>
+        <p class="text-sm opacity-75 mb-6">
+          A boutique architecture studio specializing in residential and commercial design.
+        </p>
+        <div class="text-sm opacity-75 space-y-2">
+          <p class="font-medium">Contact</p>
+          <p>123 Architecture Lane<br />Taliparamba, Kannur</p>
+          <p class="pt-2">ashaheem32@gmail.com</p>
+          <p>+91-6282102601</p>
+        </div>
+      </div>
+
+      {/* Navigation Links */}
+      <div>
+        <p class="text-sm font-medium mb-4">Navigation</p>
+        <ul class="space-y-2 text-sm opacity-75">
+          <li>
+            <a href="/#projects" class="hover:opacity-100 transition-opacity">
+              Projects
+            </a>
+          </li>
+          <li>
+            <a href="/#services" class="hover:opacity-100 transition-opacity">
+              Services
+            </a>
+          </li>
+          <li>
+            <a href="/#studio" class="hover:opacity-100 transition-opacity">
+              Studio
+            </a>
+          </li>
+          <li>
+            <a href="/#contact-cta" class="hover:opacity-100 transition-opacity">
+              Contact
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      {/* Social Links */}
+      <div>
+        <p class="text-sm font-medium mb-4">Connect</p>
+        <ul class="space-y-2 text-sm opacity-75">
+          <li>
+            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="hover:opacity-100 transition-opacity">
+              Facebook
+            </a>
+          </li>
+          <li>
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="hover:opacity-100 transition-opacity">
+              Instagram
+            </a>
+          </li>
+          <li>
+            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="hover:opacity-100 transition-opacity">
+              LinkedIn
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    {/* Bottom divider and copyright */}
+    <div class="border-t border-background/20 pt-8 flex flex-col md:flex-row items-center justify-between text-xs opacity-60">
+      <p>&copy; 2026 Utley Architecture. All rights reserved.</p>
+      <B12Link />
+    </div>
+  </div>
+</footer>
