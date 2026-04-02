@@ -7,9 +7,10 @@ import ServiceCard from '../component/ServiceCard.astro';
 import FeaturedProjectCard from '../component/FeaturedProjectCard.astro';
 import RequiredB12HeadScripts from '../component/RequiredB12HeadScripts.astro'
 import RequiredB12FooterScript from '../component/RequiredB12FooterScript.astro'
+import ArchitectureBackground from '../component/ArchitectureBackground.tsx';
 
 
-const heroImage = 'https://cdn.b12.io/client_media/kK94n9ze/a04e55e1-2d9f-11f1-b2a2-0242ac110002-kvA41-k5W2MeZyvRGUMuc.jpg';
+const heroImage = '/modern_tropical_house.png';
 const studioImage = 'https://cdn.b12.io/client_media/kK94n9ze/a048710e-2d9f-11f1-88e7-0242ac110002-VjAu6ldp375FYZUzxSNO0.jpg';
 
 const projects = [
@@ -57,9 +58,14 @@ const formId = '9a1097b0-f570-4e26-a594-51ae4a5e9df8';
   <body class="bg-background text-foreground">
     <Header client:load />
 
-    {/* Hero Section */}
-    <section id="hero" class="pt-20 md:pt-32 pb-12 md:pb-20 px-4 md:px-6 bg-background">
-      <div class="max-w-7xl mx-auto">
+    {/* Background Wrapper */}
+    <div class="relative overflow-hidden w-full">
+      {/* 3D Background */}
+      <ArchitectureBackground client:only="react" />
+
+      {/* Hero Section */}
+      <section id="hero" class="relative pt-20 md:pt-32 pb-12 md:pb-20 px-4 md:px-6 z-10">
+        <div class="max-w-7xl mx-auto relative z-10">
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10 lg:gap-14 items-center">
           {/* Left Column - Text */}
           <div class="space-y-4 md:space-y-5 order-2 md:order-1">
@@ -103,9 +109,9 @@ const formId = '9a1097b0-f570-4e26-a594-51ae4a5e9df8';
       </div>
     </section>
 
-    {/* Services Section */}
-    <section id="services" class="py-12 md:py-16 lg:py-24 px-4 md:px-6 bg-background">
-      <div class="max-w-7xl mx-auto">
+      {/* Services Section */}
+      <section id="services" class="relative py-12 md:py-16 lg:py-24 px-4 md:px-6 z-10">
+        <div class="max-w-7xl mx-auto">
         <div class="mb-8 md:mb-12">
           <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-2">Services</h2>
           <div class="h-1 w-16 bg-accent"></div>
@@ -128,12 +134,16 @@ const formId = '9a1097b0-f570-4e26-a594-51ae4a5e9df8';
             description="Sensitive updates respecting context. Thoughtful improvements that elevate every space."
           />
         </div>
-      </div>
-    </section>
+        </div>
+      </section>
+    </div>
 
     {/* Featured Projects Section */}
-    <section id="projects" class="py-12 md:py-16 lg:py-24 px-4 md:px-6 bg-foreground text-background">
-      <div class="max-w-7xl mx-auto">
+    <section id="projects" class="relative py-12 md:py-16 lg:py-24 px-4 md:px-6 text-background overflow-hidden" style="background-image: url('/floor_plan_bg.png'); background-size: cover; background-position: center; background-attachment: fixed;">
+      {/* Dark overlay to ensure text and cards remain highly readable against the glowing floor plan */}
+      <div class="absolute inset-0 z-0 bg-black/70"></div>
+      
+      <div class="max-w-7xl mx-auto relative z-10">
         <div class="mb-8 md:mb-12">
           <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold text-background mb-2">Featured Projects</h2>
           <div class="h-1 w-16 bg-accent mt-2"></div>
