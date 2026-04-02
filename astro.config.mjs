@@ -8,7 +8,7 @@ import sitemap from '@astrojs/sitemap';
 import b12Context from './src/b12Context.json';
 import path from 'node:path';
 
-import node from '@astrojs/node';
+import vercel from '@astrojs/vercel';
 
 // Enable source info in build when BUILD_DEV environment variable is set
 const enableSourceInfo = process.env.BUILD_DEV === 'true';
@@ -16,9 +16,7 @@ const enableSourceInfo = process.env.BUILD_DEV === 'true';
 // https://astro.build/config
 const config = {
   output: 'server',
-  adapter: node({
-    mode: 'standalone'
-  }),
+  adapter: vercel(),
   integrations: [
       react(),
       sourceInfoIntegration({
