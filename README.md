@@ -2,7 +2,7 @@
 
 A premium, responsive website for **Utley Architecture** — a boutique architecture firm specializing in residential and commercial design.
 
-**Live Site:** [https://utley-architecture-wxvv.b12sites.com/](https://utley-architecture-wxvv.b12sites.com/)
+**Live Site:** [https://utley-architecture.vercel.app/](https://utley-architecture.vercel.app/)
 
 ---
 
