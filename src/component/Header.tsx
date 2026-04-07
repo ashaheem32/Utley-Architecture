@@ -19,6 +19,12 @@ export default function Header() {
             Projects
           </a>
           <a
+            href="/#upcoming"
+            className="text-xs uppercase tracking-widest text-foreground hover:opacity-60 transition-opacity"
+          >
+            Upcoming
+          </a>
+          <a
             href="/#services"
             className="text-xs uppercase tracking-widest text-foreground hover:opacity-60 transition-opacity"
           >

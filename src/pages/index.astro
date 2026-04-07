@@ -13,6 +13,49 @@ import ArchitectureBackground from '../component/ArchitectureBackground.tsx';
 const heroImage = '/modern_tropical_house.png';
 const studioImage = 'https://cdn.b12.io/client_media/kK94n9ze/a048710e-2d9f-11f1-88e7-0242ac110002-VjAu6ldp375FYZUzxSNO0.jpg';
 
+const upcomingProjects = [
+  {
+    image: '/project_skyline_tower.png',
+    title: 'Skyline Tower',
+    status: 'Breaking Ground — 2027',
+    location: 'Mumbai, India',
+    description: 'A 45-storey residential tower with an organic glass facade that breathes with the city skyline.',
+    accent: '#f59e0b',
+  },
+  {
+    image: '/project_eco_pavilion.png',
+    title: 'The Green Pavilion',
+    status: 'Design Phase — 2027',
+    location: 'Bangalore, India',
+    description: 'A living, breathing community pavilion where architecture and nature become one.',
+    accent: '#10b981',
+  },
+  {
+    image: '/project_waterfront_villa.png',
+    title: 'Azure Waterfront Villa',
+    status: 'Pre-Construction — 2027',
+    location: 'Goa, India',
+    description: 'An ultra-luxury coastal residence where indoor and outdoor living dissolve into the ocean horizon.',
+    accent: '#06b6d4',
+  },
+  {
+    image: '/project_cultural_center.png',
+    title: 'Prism Cultural Center',
+    status: 'Competition Winner — 2028',
+    location: 'Delhi, India',
+    description: 'A landmark civic institution with sculptural forms that energize the community through art and culture.',
+    accent: '#8b5cf6',
+  },
+  {
+    image: '/project_mountain_retreat.png',
+    title: 'Alpine Retreat',
+    status: 'Concept Design — 2028',
+    location: 'Manali, India',
+    description: 'A modern mountain sanctuary where rugged natural stone meets warm contemporary luxury.',
+    accent: '#64748b',
+  },
+];
+
 const projects = [
   {
     image: 'https://cdn.b12.io/client_media/kK94n9ze/9ff069bd-2d9f-11f1-8670-0242ac110002-NMnk4hAWC47M5iKmun1cy.jpg',
@@ -179,6 +222,53 @@ const formId = '9a1097b0-f570-4e26-a594-51ae4a5e9df8';
       </div>
     </section>
 
+    {/* Upcoming Projects Section */}
+    <section id="upcoming" class="upcoming-section py-16 md:py-24 px-4 md:px-6 bg-background">
+      <div class="max-w-3xl mx-auto">
+        <div class="mb-10 md:mb-16 text-center">
+        
+          <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-3">Our Future Vision</h2>
+          <div class="h-1 w-16 bg-accent mx-auto mt-2 mb-4"></div>
+          <p class="text-sm md:text-base lg:text-lg text-muted-foreground leading-relaxed max-w-xl mx-auto">
+            A preview of the visionary projects currently on our drawing boards — each one designed to redefine modern architecture.
+          </p>
+        </div>
+
+        <div class="stack-container">
+          {upcomingProjects.map((project, index) => (
+            <div class="stack-card mb-12 md:mb-24" data-index={index}>
+              <article class="upcoming-project-card">
+                <div class="upcoming-image-wrapper">
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    loading="lazy"
+                  />
+                  <div class="upcoming-image-overlay"></div>
+                  <span class="upcoming-status-badge" style={`border-color: ${project.accent}40;`}>
+                    {project.status}
+                  </span>
+                  <span class="upcoming-location">
+                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                      <circle cx="12" cy="10" r="3"></circle>
+                    </svg>
+                    {project.location}
+                  </span>
+                </div>
+
+                <div class="upcoming-body">
+                  <p class="upcoming-number">Project {String(index + 1).padStart(2, '0')}</p>
+                  <h3 class="upcoming-title">{project.title}</h3>
+                  <p class="upcoming-description">{project.description}</p>
+                </div>
+              </article>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
     {/* About Blurb Section */}
     <section id="about" class="py-12 md:py-16 lg:py-20 px-4 md:px-6 bg-background">
       <div class="max-w-4xl mx-auto">
@@ -186,14 +276,14 @@ const formId = '9a1097b0-f570-4e26-a594-51ae4a5e9df8';
           {/* Left Column - Philosophy */}
           <div>
             <div class="space-y-3 md:space-y-4">
-              <p class="text-sm md:text-base lg:text-lg text-foreground leading-relaxed">
-                We believe architecture is not about buildings—it's about creating the environments where life and work flourish.
+              <p class="text-sm md:text-base lg:text-lg text-foreground leading-relaxed font-medium">
+                We craft visionary spaces that blur the boundaries between art, architecture, and the natural environment.
               </p>
               <p class="text-base md:text-lg text-foreground leading-relaxed">
-                Every project is an opportunity to listen deeply and respond with clarity, craft, and purpose.
+                Your vision is our blueprint. We specialize in creating bespoke, highly curated environments that prioritize wellness, sustainable luxury, and seamless modern living.
               </p>
               <p class="text-base md:text-lg text-foreground leading-relaxed">
-                We design for longevity, not trends—spaces that improve with time and serve the people who inhabit them.
+                Move beyond the ordinary. Partner with us to design intelligent, enduring sanctuaries that elevate your daily experience and redefine what's possible in modern architecture.
               </p>
             </div>
           </div>
@@ -201,9 +291,9 @@ const formId = '9a1097b0-f570-4e26-a594-51ae4a5e9df8';
           {/* Right Column - Team Image */}
           <div class="flex items-center justify-center md:justify-end">
             <img
-              src="https://cdn.b12.io/client_media/kK94n9ze/79ec3104-2da1-11f1-afd3-0242ac110002-m8NJWY0ZfgR5KwugoRE33.jpg"
+              src="/about_team.png"
               alt="Utley Architecture team"
-              class="w-64 h-64 object-cover rounded-lg"
+              class="w-full max-w-md aspect-square object-cover rounded-xl shadow-lg border border-border/50"
             />
           </div>
         </div>
@@ -220,7 +310,7 @@ const formId = '9a1097b0-f570-4e26-a594-51ae4a5e9df8';
 
             <div class="space-y-4 md:space-y-5 text-sm md:text-base lg:text-lg text-muted-foreground leading-relaxed">
               <p>
-                At Utley Architecture, we believe that thoughtful design creates spaces where life unfolds naturally. Our approach is rooted in listening—to our clients, to the landscape, to the context of each project.
+                At Utley Architecture, we believe that thoughtful design creates spaces where life unfolds naturally. Our approach is rooted in listening to our clients, to the landscape, to the context of each project.
               </p>
 
               <p>
@@ -228,7 +318,7 @@ const formId = '9a1097b0-f570-4e26-a594-51ae4a5e9df8';
               </p>
 
               <p>
-                Our work is defined by clarity, refinement, and a calm confidence in our design decisions. We create spaces that feel timeless, not trendy—architecture that serves the people who inhabit it.
+                Our work is defined by clarity, refinement, and a calm confidence in our design decisions. We create spaces that feel timeless, not trendy architecture that serves the people who inhabit it.
               </p>
             </div>
           </div>
@@ -383,8 +473,131 @@ const formId = '9a1097b0-f570-4e26-a594-51ae4a5e9df8';
     <Footer />
     <RequiredB12FooterScript />
 
+    <style>
+      /* ─── Upcoming Projects Stacking System ─── */
+      .stack-container { position: relative; }
+
+      .stack-card {
+        position: sticky;
+        top: 100px;
+        will-change: transform, opacity;
+        transition: transform 0.1s ease-out, box-shadow 0.3s ease;
+        opacity: 0;
+        transform: translateY(60px) scale(0.96);
+      }
+      .stack-card:nth-child(1) { top: 100px; z-index: 5; }
+      .stack-card:nth-child(2) { top: 120px; z-index: 6; }
+      .stack-card:nth-child(3) { top: 140px; z-index: 7; }
+      .stack-card:nth-child(4) { top: 160px; z-index: 8; }
+      .stack-card:nth-child(5) { top: 180px; z-index: 9; }
+
+      .stack-card.is-visible {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+                    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .upcoming-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 16px;
+        border-radius: 100px;
+        border: 1px solid oklch(0.88 0.01 250);
+        background: oklch(0.95 0.005 250);
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.15em;
+        color: oklch(0.45 0.02 250);
+        margin-bottom: 1.5rem;
+      }
+      .upcoming-dot {
+        width: 6px; height: 6px;
+        border-radius: 50%;
+        background: #10b981;
+        animation: upcomingPulse 2s ease-in-out infinite;
+      }
+      @keyframes upcomingPulse {
+        0%, 100% { opacity: 1; transform: scale(1); }
+        50%      { opacity: 0.5; transform: scale(1.4); }
+      }
+
+      .upcoming-project-card {
+        border-radius: 20px;
+        overflow: hidden;
+        background: white;
+        box-shadow: 0 4px 6px -1px rgba(0,0,0,0.06), 0 10px 30px -5px rgba(0,0,0,0.1);
+        border: 1px solid rgba(0,0,0,0.06);
+        transition: box-shadow 0.4s ease;
+      }
+      .upcoming-project-card:hover {
+        box-shadow: 0 20px 50px -10px rgba(0,0,0,0.15), 0 8px 20px -5px rgba(0,0,0,0.08);
+      }
+
+      .upcoming-image-wrapper {
+        position: relative; overflow: hidden; aspect-ratio: 16/9;
+      }
+      .upcoming-image-wrapper img {
+        width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease;
+      }
+      .upcoming-project-card:hover .upcoming-image-wrapper img {
+        transform: scale(1.04);
+      }
+      .upcoming-image-overlay {
+        position: absolute; inset: 0;
+        background: linear-gradient(to top, rgba(0,0,0,0.5) 0%, transparent 50%);
+      }
+      .upcoming-status-badge {
+        position: absolute; top: 20px; left: 20px;
+        padding: 6px 14px; border-radius: 100px;
+        background: rgba(0,0,0,0.5); backdrop-filter: blur(12px);
+        color: white; font-size: 0.7rem; font-weight: 600;
+        letter-spacing: 0.08em; text-transform: uppercase;
+        border: 1px solid rgba(255,255,255,0.15);
+      }
+      .upcoming-location {
+        position: absolute; bottom: 20px; left: 20px;
+        display: flex; align-items: center; gap: 6px;
+        color: rgba(255,255,255,0.9); font-size: 0.8rem; font-weight: 500;
+      }
+
+      .upcoming-body { padding: 2rem 2.5rem 2.5rem; }
+      .upcoming-number {
+        font-size: 0.7rem; font-weight: 700; letter-spacing: 0.2em;
+        text-transform: uppercase; opacity: 0.35; margin-bottom: 0.5rem;
+      }
+      .upcoming-title {
+        font-size: 1.8rem; font-weight: 800; letter-spacing: -0.03em;
+        line-height: 1.2; margin-bottom: 0.75rem; color: oklch(0.20 0.02 250);
+      }
+      .upcoming-description {
+        font-size: 1rem; line-height: 1.7;
+        color: oklch(0.45 0.02 250); margin-bottom: 1.5rem;
+      }
+
+      @media (max-width: 768px) {
+        .stack-card { position: relative !important; top: 0 !important; }
+        .stack-card:nth-child(n) { top: 0 !important; }
+        .upcoming-body { padding: 1.5rem; }
+        .upcoming-title { font-size: 1.4rem; }
+      }
+    </style>
+
     <script is:inline>
       document.addEventListener("DOMContentLoaded", () => {
+        // ─── Upcoming Projects scroll animation ───
+        const cards = document.querySelectorAll('.stack-card');
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+            }
+          });
+        }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
+        cards.forEach((card) => observer.observe(card));
+
+        // ─── Contact form handler ───
         const form = document.querySelector('form[data-form-id="9a1097b0-f570-4e26-a594-51ae4a5e9df8"]');
         const successMessage = document.getElementById('b12-form-done-9a1097b0-f570-4e26-a594-51ae4a5e9df8');
         const errorMessage = document.getElementById('b12-form-error-9a1097b0-f570-4e26-a594-51ae4a5e9df8');

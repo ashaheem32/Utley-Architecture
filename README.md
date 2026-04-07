@@ -8,7 +8,7 @@ A premium, responsive website for **Utley Architecture** — a boutique architec
 
 ## Overview
 
-Built with Astro 5, React 19, and Tailwind CSS v4, the site showcases the firm's services, featured projects, and philosophy, with a clean and timeless aesthetic that reflects the quality of the firm's work.
+Built with Astro 5, React 19, and Tailwind CSS v4, the site showcases the firm's services, featured projects, upcoming projects, and philosophy, with a clean and timeless aesthetic that reflects the quality of the firm's work.
 
 ---
 
@@ -18,7 +18,10 @@ Built with Astro 5, React 19, and Tailwind CSS v4, the site showcases the firm's
 - **Static-First Performance** — Astro generates static HTML for maximum speed
 - **Premium Aesthetic** — Warm charcoal/stone palette with elegant serif typography
 - **Interactive React Components** — Dynamic elements hydrated only where needed (`client:load`)
-- **Contact Inquiry Form** — Project inquiry form with validation and success/error states
+- **3D Animated Hero** — Dynamic architecture background using Three.js / React Three Fiber
+- **Stacking Scroll Effect** — Upcoming projects section with sticky stacking cards and IntersectionObserver animations
+- **Contact Inquiry Form** — Project inquiry form with SMTP email delivery, validation, and success/error states
+- **Google Analytics** — Site-wide tracking with Google Tag Manager
 - **Project Showcase** — Featured project cards with images and descriptions
 - **SEO Optimized** — Semantic HTML, proper heading hierarchy, canonical URLs, and sitemap
 - **Icon System** — Lucide icons via a serialization-safe string-lookup `IconWrapper`
@@ -32,13 +35,9 @@ Built with Astro 5, React 19, and Tailwind CSS v4, the site showcases the firm's
 | Framework | [Astro 5](https://astro.build/) |
 | UI Library | [React 19](https://react.dev/) |
 | Styling | [Tailwind CSS v4](https://tailwindcss.com/) |
-| Component Primitives | [Radix UI](https://www.radix-ui.com/) via [shadcn/ui](https://ui.shadcn.com/) |
+| 3D Graphics | [Three.js](https://threejs.org/) / [React Three Fiber](https://r3f.docs.pmnd.rs/) |
 | Icons | [Lucide React](https://lucide.dev/) |
-| Forms | [React Hook Form](https://react-hook-form.com/) + [Zod](https://zod.dev/) |
 | Build Tool | [Vite](https://vitejs.dev/) (via Astro) |
-| Carousel | [Embla Carousel](https://www.embla-carousel.com/) |
-| Charts | [Recharts](https://recharts.org/) |
-| Notifications | [Sonner](https://sonner.emilkowal.ski/) |
 
 ---
 
@@ -47,37 +46,40 @@ Built with Astro 5, React 19, and Tailwind CSS v4, the site showcases the firm's
 ```
 Utley/
 ├── public/
-│   └── favicon.svg
+│   ├── favicon.svg
+│   ├── about_team.png               # Team photo for the About section
+│   ├── floor_plan_bg.png            # Background for Featured Projects
+│   ├── modern_tropical_house.png    # Hero section image
+│   ├── project_skyline_tower.png    # Upcoming project images
+│   ├── project_eco_pavilion.png
+│   ├── project_waterfront_villa.png
+│   ├── project_cultural_center.png
+│   └── project_mountain_retreat.png
 ├── src/
-│   ├── b12Context.json            # Site metadata (URL, client UID, etc.)
+│   ├── b12Context.json              # Site metadata (URL, client UID, etc.)
 │   ├── component/
-│   │   ├── Header.tsx             # Sticky navigation header (React)
-│   │   ├── Footer.astro           # Footer with contact info
-│   │   ├── ServiceCard.astro      # Service cards with icons
-│   │   ├── ProjectCard.astro      # Project showcase cards
-│   │   ├── FeaturedProjectCard.astro  # Featured project display
-│   │   ├── IconWrapper.tsx        # String-keyed lucide icon renderer
-│   │   ├── B12Link.astro          # Smart link component
-│   │   ├── Button.astro           # Standalone button component
-│   │   ├── RequiredB12HeadScripts.astro  # Canonical, client UID, preview bridge
-│   │   ├── RequiredB12FooterScript.astro  # Footer scripts
-│   │   └── ui/                    # shadcn/ui component library (45+ components)
-│   ├── hooks/
-│   │   └── use-mobile.ts          # Mobile breakpoint hook
+│   │   ├── Header.tsx               # Sticky navigation header (React)
+│   │   ├── Footer.astro             # Footer with contact info
+│   │   ├── ServiceCard.astro        # Service cards with icons
+│   │   ├── FeaturedProjectCard.astro # Featured project display
+│   │   ├── IconWrapper.tsx          # String-keyed Lucide icon renderer
+│   │   ├── ArchitectureBackground.tsx # 3D animated hero background
+│   │   ├── RequiredB12HeadScripts.astro # Canonical, client UID, preview bridge
+│   │   ├── RequiredB12FooterScript.astro # Footer scripts & reCAPTCHA
+│   │   └── recaptcha/               # reCAPTCHA v2/v3 components
 │   ├── lib/
-│   │   ├── utils.ts               # cn() utility (clsx + tailwind-merge)
-│   │   ├── forms.ts               # B12 form submission helpers
-│   │   └── recaptcha.ts           # reCAPTCHA v2/v3 utilities
+│   │   ├── forms.ts                 # Form submission helpers
+│   │   └── recaptcha.ts             # reCAPTCHA utilities
 │   ├── pages/
-│   │   ├── index.astro            # Main landing page
-│   │   └── robots.txt.ts          # Dynamic robots.txt
+│   │   ├── index.astro              # Main landing page (single-page site)
+│   │   ├── api/contact.ts           # Contact form API endpoint (SMTP)
+│   │   └── robots.txt.ts            # Dynamic robots.txt
 │   ├── plugins/
 │   │   └── source-info-integration.mjs  # Build-time source info injection
 │   └── styles/
-│       └── global.css             # Global design tokens and base styles
-├── astro.config.mjs               # Astro + Vite configuration
-├── components.json                # shadcn/ui configuration
-├── tsconfig.json                  # TypeScript + path aliases
+│       └── global.css               # Global design tokens and base styles
+├── astro.config.mjs                 # Astro + Vite configuration
+├── tsconfig.json                    # TypeScript + path aliases
 └── package.json
 ```
 
@@ -111,15 +113,16 @@ Utley/
 
 ## 📄 Page Sections
 
-1. **Hero** — Bold headline, subtext, and two CTAs with a hero image
+1. **Hero** — Bold headline, subtext, and two CTAs with a hero image and 3D animated background
 2. **Services** — Three service cards (Residential, Commercial, Renovations) with icons
-3. **Featured Projects** — Three project cards with images and descriptions
-4. **Philosophy** — Firm values with team image
-5. **Studio & Philosophy** — Detailed studio approach with interior image
-6. **Contact CTA** — Primary dark-background conversion section
-7. **Contact Form** — Full inquiry form (name, email, phone, project type, vision)
-8. **Closing CTA** — Final engagement section
-9. **Footer** — Contact details, links, and copyright
+3. **Featured Projects** — Three project cards with images and descriptions over a floor-plan background
+4. **Upcoming Projects** — Five future project cards with a sticky stacking scroll effect, featuring status badges, locations, and descriptions
+5. **Philosophy** — Firm values with team image
+6. **Studio & Philosophy** — Detailed studio approach with interior image
+7. **Contact CTA** — Primary dark-background conversion section
+8. **Contact Form** — Full inquiry form (name, email, phone, project type, vision)
+9. **Closing CTA** — Final engagement section
+10. **Footer** — Contact details, links, and copyright
 
 ---
 
@@ -134,6 +137,18 @@ Utley/
 
 ```bash
 npm install
+```
+
+### Environment Variables
+
+Create a `.env` file in the root with your SMTP credentials for the contact form:
+
+```env
+SMTP_HOST=your-smtp-host
+SMTP_PORT=587
+SMTP_USER=your-email@example.com
+SMTP_PASS=your-password
+SMTP_TO=recipient@example.com
 ```
 
 ### Development
@@ -168,7 +183,6 @@ Configured in both `tsconfig.json` and `astro.config.mjs`:
 | `@/*` | `src/*` |
 | `@/components/*` | `src/component/*` |
 | `@/lib/*` | `src/lib/*` |
-| `@/hooks/*` | `src/hooks/*` |
 
 > **Note:** The component folder is named `component` (singular). All aliases account for this.
 
